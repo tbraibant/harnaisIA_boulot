@@ -67,22 +67,32 @@ Avant de travailler dans un sous-dossier, lis son `AGENTS.md` s'il existe.
 ## Outillage
 
 - **JOURNAL.md.** Mémoire opérationnelle de ce dossier, antéchronologique. Au démarrage d'une session, si le fichier existe, lis ses premières entrées pour retrouver le contexte ; ne charge pas le fichier entier.
-- **Git.** Ce dossier est un dépôt Git local, sans copie en ligne (`1.depot/tmp/` exclu). À la fin de chaque tâche qui a modifié des fichiers, propose-moi un commit avec un message court en français ; ne le fais qu'avec mon accord, et n'ajoute jamais de dépôt distant sans demande explicite.
+- **Git.** Ce dossier est sous git. Pour sauvegarder, voir ce qui a changé ou revenir en arrière, passe par la skill `git`. À la fin de chaque tâche qui a modifié des fichiers, propose-moi un commit avec un message court en français. Ne crée jamais de commit sans que je le demande, n'efface jamais d'historique et n'envoie rien vers un serveur sans mon accord.
 - **Validateur.** Un programme contrôle le nom des fichiers et des dossiers et l'en-tête des fichiers Markdown, sans rien modifier : `uv run 4.automatisations/skills/validateur/scripts/validateur.py [chemin]`. Passe par la skill `validateur` quand je le demande, et propose-le-moi après avoir créé ou renommé plusieurs fichiers. En plus de la convention de nommage de ce fichier, il admet les acronymes en capitales (`fiche_IA.md`), le préfixe `_` (`_sources/`) et les noms-dates (`2026-06-20.md`).
 
 ## Skills disponibles
 
 Une skill est une procédure écrite dans un fichier `SKILL.md`, rangée dans son propre dossier sous `4.automatisations/skills/`. Quand ma demande correspond au déclencheur de l'une des skills listées ci-dessous, ouvre son `SKILL.md` et suis-le.
 
+- `4.automatisations/skills/bono/` : passe une séquence pédagogique au crible des six chapeaux d'Edward de Bono, avec un regard extérieur, puis propose de la retoucher. Se déclenche par « analyse cette séquence », « passe cette séquence aux six chapeaux », « qu'est-ce qui cloche dans cette séquence ? » ou `/bono [fichier]`.
 - `4.automatisations/skills/conception_numerique/` : conçoit un petit outil ou une petite appli avant de la vibe-coder, du besoin au plan d'exécution (`docs/IDEA.md`, `PLAN.md`, `AGENTS.md` dans `5.productions/vibe_coding/<projet>/`), avec un avis de nécessité qui peut conclure qu'aucune app n'est utile. Se déclenche par « conception numérique : <besoin> » ou `/conception_numerique <besoin>`, ou quand je veux concevoir un outil numérique à partir d'un besoin.
+- `4.automatisations/skills/creation_agents_md/` : écrit l'`AGENTS.md` court d'un sous-dossier qui a ses propres règles, ou vérifie un `AGENTS.md` existant contre le contenu réel du dossier. Se déclenche par « crée l'AGENTS.md de ce dossier », « ce dossier a besoin d'un AGENTS.md », « vérifie cet AGENTS.md », « mon AGENTS.md est-il à jour ? » ou `/creation_agents_md [dossier]`.
+- `4.automatisations/skills/creer_skill/` : crée une skill dans `4.automatisations/skills/` à partir d'une procédure répétée et l'inscrit ici, ou vérifie une skill qui se déclenche mal. Se déclenche par « crée une skill », « fais-moi une skill pour... », « transforme cette méthode en skill », « vérifie ma skill », « ma skill ne se déclenche pas » ou `/creer_skill [intention ou dossier]`.
+- `4.automatisations/skills/daily/` : fait le point en début de séance (où j'en étais, ce qui attend, trois choses au plus par lesquelles commencer), sans écrire de fichier. Se déclenche par « fais le point », « où j'en suis ? », « on reprend, par quoi je commence ? » ou `/daily`.
+- `4.automatisations/skills/exploration_perso/` : m'accompagne dans la découverte d'un sujet nouveau par échanges courts où je reformule et j'applique, puis écrit la fiche de ce que j'ai compris dans `3.connaissances/`. Se déclenche par « je veux comprendre... », « aide-moi à explorer... », « fais-moi découvrir... », « je me forme à... » ou `/exploration_perso [sujet]` ; pas pour une question ponctuelle.
+- `4.automatisations/skills/fiche/` : crée une fiche à en-tête dans `3.connaissances/` (mes mots dans `notes/`, la source d'un autre intacte dans `bibliotheque/`), ou ajoute l'en-tête à un fichier qui n'en a pas. Se déclenche par « fais-en une fiche », « fais une fiche sur... », « range cette source dans ma bibliothèque », « ajoute l'en-tête à ce fichier » ou `/fiche [sujet ou fichier]`.
+- `4.automatisations/skills/git/` : sauvegarde le travail par des commits explicites, montre ce qui a changé, aide à revenir en arrière, écarte secrets et fichiers lourds ; copie en ligne seulement sur demande. Se déclenche par « sauvegarde mon travail », « enregistre mes changements », « qu'est-ce qui a changé ? », « reviens en arrière », « crée une copie en ligne », « récupère la dernière version » ou `/git`.
 - `4.automatisations/skills/journaling/` : ajoute en tête de `JOURNAL.md` une entrée datée et compacte résumant la dernière production. Se déclenche uniquement sur demande explicite : « note ça dans mon journal », « journalise ce qu'on vient de faire », « mémorise ça dans le journal », ou `/journaling`.
+- `4.automatisations/skills/propose_sequence/` : propose une courte séquence pédagogique (2 à 4 activités en progression) sur un sujet, à partir de `IDENTITE.md` et `PERSONA.md`. Se déclenche par « propose-moi une séquence sur... », « idée de séquence pour... » ou `/propose_sequence [sujet]`.
 - `4.automatisations/skills/scrollytelling_explainer/` : fabrique un explainer en page web à défilement (scrollytelling), des sources jusqu'à la page publiable, en dix portes menées avec moi. Se déclenche uniquement par `/scrollytelling_explainer` ou « utilise la skill scrollytelling_explainer » ; sur une demande voisine, la proposer et attendre.
   Adaptations à ce dossier, prioritaires sur son `SKILL.md` :
   - validateur : `uv run 4.automatisations/skills/validateur/scripts/validateur.py <chemin>`, et non `.claude/skills/...` ;
-  - journal de chantier : skill `journaling` à la place de `wrapup` ;
   - `4.automatisations/sous_agents/` n'existe pas : appliquer le repli prévu par la skill (relectures non restreintes, signalées à la livraison). Dès que ce dossier existe, signale-le-moi et propose de retirer cette ligne après avoir vérifié qu'il contient `relecteur_enfant`, `relecteur_eco`, `verificateur_corpus` et `relecteur_flaubert` ;
   - `canva`, `recherche_extra`, `retrofuturisme` et `retrofuturisme_site` sont absentes : ignorer ces renvois.
+- `4.automatisations/skills/transcript/` : transcrit une vidéo (YouTube, autre plateforme via `video_download`) ou un fichier audio ou vidéo local en texte brut horodaté, puis si utile en Markdown à en-tête. Se déclenche par « transcris cette vidéo », « transcris cet enregistrement », « récupère le transcript », « extrais le texte de cette vidéo » ou `/transcript`.
 - `4.automatisations/skills/validateur/` : contrôle par un programme, sans rien modifier, le nommage des fichiers et dossiers et l'en-tête des fichiers Markdown (dates comprises). Se déclenche par « passe le validateur », « vérifie le nommage », « vérifie mes en-têtes », « mon dossier est-il en ordre ? » ou `/validateur [chemin]`.
+- `4.automatisations/skills/video_download/` : télécharge une vidéo ou sa piste sonore (YouTube, Vimeo, Instagram, X...), donne ses informations, liste ses formats ou récupère ses sous-titres ; sert aussi `transcript`. Se déclenche par « télécharge cette vidéo », « récupère l'audio de cette vidéo », « donne-moi les infos de cette vidéo », « liste les formats » ou `/video_download`.
+- `4.automatisations/skills/wrapup/` : clôt une séance en enchaînant une entrée dans `JOURNAL.md` et la sauvegarde git, journal compris. Se déclenche par « on clôture », « j'ai fini pour aujourd'hui », « termine la séance » ou `/wrapup` ; journal seul : `journaling`, sauvegarde seule : `git`.
 
 **Intégrer une skill.** Quand je dépose dans `1.depot/` un dossier qui contient un `SKILL.md` et que je te demande de l'intégrer :
 
@@ -96,12 +106,14 @@ Une skill est une procédure écrite dans un fichier `SKILL.md`, rangée dans so
 - **Tirets cadratins (—).** Ne pas en écrire : remplace par un point ou une virgule.
 - **Pas de création de dossier sans demande explicite.** Pour un fichier, si le besoin n'est pas explicite, propose avant.
 - **Nommage.** Fichiers et dossiers en minuscules, mots séparés par des underscores (`_`), pas d'espaces, pas d'accents. Exceptions : les six dossiers numérotés de l'architecture, et les fichiers structurants en capitales (`AGENTS.md`, `CLAUDE.md`, `JOURNAL.md`, `IDENTITE.md`, `PERSONA.md`, `SKILL.md`, `IDEA.md`, `PLAN.md`).
+- **En-tête des fiches.** Tout fichier Markdown de `3.connaissances/` commence par un en-tête (`type`, `description`, `date_created`, plus `source` et `author` quand la fiche vient d'un autre). Pour y créer ou y ranger un fichier, passe par la skill `fiche`. Pour y chercher, lis d'abord les en-têtes avant d'ouvrir les fichiers en entier.
 
 ## AGENTS.md = source de vérité
 
 - Source de vérité unique de ce dossier. Toute IA qui y travaille lit `AGENTS.md` en premier.
 - À chaque création ou modification, édite `AGENTS.md`, jamais un éventuel `CLAUDE.md` pont (qui se contente de `@AGENTS.md`).
 - Nouveau dossier racine, ou changement de structure : mets à jour la section « Architecture CARPED ».
+- Un sous-dossier qui a ses propres règles reçoit son `AGENTS.md` : passe par la skill `creation_agents_md`. Le parent n'en dit alors qu'une ligne, son chemin et son rôle.
 
 ## Économie de tokens, fichiers persistants
 
