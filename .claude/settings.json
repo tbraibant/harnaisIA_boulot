@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run '.claude/hooks/ensure_claude_bridge.py'",
+            "statusMessage": "Pont CLAUDE.md..."
+          }
+        ]
+      }
+    ]
+  }
+}
