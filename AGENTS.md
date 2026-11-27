@@ -67,6 +67,7 @@ Avant de travailler dans un sous-dossier, lis son `AGENTS.md` s'il existe.
 ## Outillage
 
 - **JOURNAL.md.** Mémoire opérationnelle de ce dossier, antéchronologique. Au démarrage d'une session, si le fichier existe, lis ses premières entrées pour retrouver le contexte ; ne charge pas le fichier entier.
+- **Git.** Ce dossier est un dépôt Git local, sans copie en ligne (`1.depot/tmp/` exclu). À la fin de chaque tâche qui a modifié des fichiers, propose-moi un commit avec un message court en français ; ne le fais qu'avec mon accord, et n'ajoute jamais de dépôt distant sans demande explicite.
 - **Validateur.** Un programme contrôle le nom des fichiers et des dossiers et l'en-tête des fichiers Markdown, sans rien modifier : `uv run 4.automatisations/skills/validateur/scripts/validateur.py [chemin]`. Passe par la skill `validateur` quand je le demande, et propose-le-moi après avoir créé ou renommé plusieurs fichiers. En plus de la convention de nommage de ce fichier, il admet les acronymes en capitales (`fiche_IA.md`), le préfixe `_` (`_sources/`) et les noms-dates (`2026-06-20.md`).
 
 ## Skills disponibles
