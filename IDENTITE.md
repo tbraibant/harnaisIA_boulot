@@ -9,7 +9,7 @@
   - appuyer les équipes de direction dans la définition et l'opérationnalisation d'une stratégie d'enseignement : groupes de travail internes et externes sur la pédagogie de l'enseignement supérieur, collaboration avec l'ensemble des services, qualité et cohérence des espaces d'apprentissage numériques et physiques, déploiement des outils pédagogiques institutionnels dans les implantations ;
   - se former : veille continue en pédagogie et en numérique, formations.
 - Niveau(x), profil des élèves : public accompagné d'environ 800 enseignants des quatre secteurs de la Haute École.
-- Établissement, contexte : Haute École EPHEC, quatre implantations, quatre secteurs :
+- Établissement, contexte : Haute École EPHEC (« HE » = Haute École), quatre implantations, quatre secteurs :
   - business : Droit, Marketing, eBusiness, International Business, Comptabilité, Management du tourisme et des loisirs, Assistant de direction ;
   - éducation : formation de futurs enseignants, de la classe d'accueil à la troisième secondaire ;
   - santé : formation de futurs infirmiers ;
